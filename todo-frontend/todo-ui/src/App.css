@@ -1,0 +1,115 @@
+/* --- Root Layout --- */
+#root {
+  /* Uses Flexbox to align children (Header, Container, Footer) in a vertical pile */
+  display: flex;
+  flex-direction: column;
+  /* Ensures the app always takes up at least the full height of the screen */
+  min-height: 100vh; 
+}
+
+/* Ensure the body and html allow for full height */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* This is the wrapper we added in the JSX */
+.min-vh-100 {
+    min-height: 100vh !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* This makes the main content area expand to fill the gap */
+.flex-grow-1 {
+    flex: 1 0 auto;
+}
+
+/* This ensures the footer stays at the end of the flex box */
+footer {
+    flex-shrink: 0;
+}
+
+/* --- Main Content Area --- */
+.container {
+  /* Tells this section to 'grow' and take up all available empty space.
+     This pushes the footer to the bottom of the page if the content is short. */
+  flex: 1;
+}
+
+/* --- Footer Styling --- */
+.footer {
+  /* Ensures the footer spans the full width of the browser */
+  width: 100%;
+  /* Light gray background (Bootstrap-style) */
+  background-color: #f8f9fa;
+  /* Centers the text/links inside */
+  text-align: center;
+  /* Adds space inside: 1rem (16px) top/bottom, 0 on sides */
+  padding: 1rem 0;
+  /* Adds a subtle gray line above the footer to separate it from content */
+  border-top: 1px solid #dee2e6;
+}
+
+/* Ensures buttons in the table are consistent */
+.table .btn {
+    min-width: 80px; /* Adjust as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Typography Utilities --- */
+.tracking-tight {
+  /* Squishes letters closer together (often used for modern-looking logos) */
+  letter-spacing: -0.05em;
+}
+
+/* --- Modal Visual Effects --- */
+/* The 'transition' ensures that if there is a tiny delay, it doesn't look like a flicker */
+body.modal-open #root {
+    filter: blur(5px);
+    pointer-events: none;
+    transition: filter 0.3s ease;
+}
+
+/* This is the safety net: if the modal isn't open, root MUST be clear */
+body:not(.modal-open) #root {
+    filter: none !important;
+    pointer-events: auto !important;
+}
+
+/* Target the cells (td) inside the hovered row to override Bootstrap's striped colors */
+.table-hover tbody tr:hover td {
+    background-color: #1779dc !important;
+    color: white !important; /* Makes text white so it's readable on the blue background */
+    cursor: pointer;
+}
+
+/* Optional: Make the badge look better on the blue hover */
+.table-hover tbody tr:hover .badge {
+    border: 1px solid white;
+}
+
+/* When the row is hovered, give the buttons a white border to make them stand out */
+.table-hover tbody tr:hover .btn {
+    border: 1px solid white !important;
+    /* Optional: Slightly brighten the buttons on hover */
+    filter: brightness(1.1);
+}
+
+.table-hover tbody tr:hover .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important; /* Makes muted text light-white on hover */
+}
+
+/* Target buttons within the table actions to give them that interactive pop */
+.table .btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.table .btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+    /* Optional: adds a slight shadow on hover for depth */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
